@@ -1,3 +1,5 @@
+> Maintained in [chirag127/metered-paywall-reset-userscript](https://github.com/chirag127/metered-paywall-reset-userscript). [Install](https://raw.githubusercontent.com/chirag127/metered-paywall-reset-userscript/main/metered-paywall-reset.user.js) · [Catalog](https://chirag127.github.io/userscripts/)
+
 # 🔓 Metered Paywall Reset
 
 Read the full text behind a **metered paywall** without an account: pull the
@@ -15,7 +17,7 @@ counter starts over. No login, no server, no build.
 First read the shared **[userscript install guide](https://github.com/chirag127/userscript-install-guide)**
 (how to set up ScriptCat / Tampermonkey). Then click:
 
-**[Install metered-paywall-reset-userscript.user.js](https://github.com/chirag127/metered-paywall-reset-userscript/raw/main/metered-paywall-reset-userscript.user.js)**
+**[Install metered-paywall-reset.user.js](https://raw.githubusercontent.com/chirag127/metered-paywall-reset-userscript/main/metered-paywall-reset.user.js)**
 
 ## Use
 
@@ -53,17 +55,3 @@ The reader lets you **Copy**, **Download .txt**, or jump back to the **Original*
 ## License
 
 [MIT](LICENSE) © 2026 chirag127
-
-<!-- docs-single-source -->
-## 📚 Documentation
-
-Documentation for this repository lives in the umbrella workspace, in exactly **one** place:
-
-| What | Where |
-|------|-------|
-| This script's note | [`docs/okf/scripts/metered-paywall-reset-userscript.md`](../../../../../docs/okf/scripts/metered-paywall-reset-userscript.md) |
-| All notes, catalogued | [`docs/okf/index.md`](../../../../../docs/okf/index.md) |
-| Shared knowledge | [`docs/okf/concepts/`](../../../../../docs/okf/concepts/) |
-
-It is **not** copied into this repository. Nothing in this workspace is duplicated: one
-document, one file. Verify with `node c:\ws\scripts\check-okf.mjs`.
