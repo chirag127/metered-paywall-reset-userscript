@@ -21,13 +21,13 @@ First read the shared **[userscript install guide](https://github.com/chirag127/
 
 ## Use
 
-Open any news article. A 🔓 chip appears bottom-right (or press **Alt+P**).
+A 🔓 chip appears bottom-right on every page (or press **Alt+P**). Open a news article to use it.
 
 | Button | What it does |
 |--------|--------------|
 | **1 · Read articleBody** | Parses the page's `application/ld+json` and opens a clean reader with the full `articleBody` text. |
-| **2 · AMP** | Tries the same-origin AMP copies (`?amp`, `/amp`, `?outputType=amp`) and reads their body; falls back to opening the `amp.` host. |
-| **3 · Archive fallback** | Opens `archive.ph/newest/…` and the Wayback Machine for the current URL. |
+| **2 · AMP** | Tries the same-origin AMP copies (`?amp=1` or `&amp=1`, `/amp`, `?outputType=amp`) and reads their body; falls back to opening the `amp.` host. |
+| **3 · Archive fallback** | Opens three tabs: `archive.ph/newest/…`, the Wayback Machine, and the archive.ph search URL `https://archive.ph/https://<host><path>`. |
 | **Reset meter** | Deletes paywall/meter cookies and storage keys for this site, then reloads. |
 | **Clear all site data** | Aggressive reset: every cookie and storage key for this origin. Use only if the targeted reset missed. |
 
@@ -38,9 +38,9 @@ The reader lets you **Copy**, **Download .txt**, or jump back to the **Original*
 | Source | How it is read |
 |--------|----------------|
 | JSON-LD | `script[type="application/ld+json"]` → any `Article` / `NewsArticle` / `BlogPosting` node with an `articleBody` > 200 chars |
-| AMP | `fetch()` of same-origin `?amp`, `/amp`, `?outputType=amp`; body extracted from JSON-LD or common article selectors |
-| Archive | Opens `archive.ph` + `web.archive.org` (public snapshots) in new tabs |
-| Meter reset | Deletes cookies whose name matches `paywall|meter|regwall|piano|tinypass|poool|subscri|article-count|views|visited|premium|gate|wall`, plus matching `localStorage` / `sessionStorage` keys |
+| AMP | `fetch()` of same-origin `?amp=1` (or `&amp=1`), `/amp`, `?outputType=amp`; body extracted from JSON-LD or common article selectors |
+| Archive | Opens `archive.ph/newest`, `web.archive.org` and `archive.ph/https://<host><path>` (public snapshots) in three new tabs |
+| Meter reset | Deletes cookies whose name matches `paywall|meter|regwall|piano|tinypass|poool|subscri|article.?count|article.?view|views?|visited|premium|gate|p13n|wall` (case-insensitive), plus matching `localStorage` / `sessionStorage` keys |
 
 `@grant none` — everything runs with the page's own origin.
 
