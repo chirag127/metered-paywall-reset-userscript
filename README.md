@@ -52,6 +52,30 @@ The reader lets you **Copy**, **Download .txt**, or jump back to the **Original*
 - Archive snapshots can be stale or missing for brand-new articles.
 - This is a reader convenience, not a licence to redistribute. Respect each publisher's terms.
 
+## Test
+
+There is no test suite. Run a syntax check:
+
+```sh
+node --check metered-paywall-reset.user.js
+```
+
+Healthy output is empty with exit code 0. Then install the script, open a news article, press Alt+P and try each button.
+
+## Configuration
+
+There are no settings. Behavior is fixed by constants at the top of the script: `ARTICLE_TYPES`, `PAYWALL_RE` and `BODY_SELECTORS`. Edit them and bump `@version` to change matching.
+
+## Project layout
+
+| Path | Purpose |
+|------|---------|
+| `metered-paywall-reset.user.js` | The userscript. Install and update URLs point here. |
+| `metered-paywall-reset-userscript.user.js` | Byte-identical copy of the script. |
+| `AGENTS.md` | Agent rules for this repo. |
+| `okf/` | Knowledge bundle. |
+| `LICENSE` | MIT license. |
+
 ## License
 
 [MIT](LICENSE) © 2026 chirag127
