@@ -71,7 +71,7 @@ There are no settings. Behavior is fixed by constants at the top of the script: 
 | Path | Purpose |
 |------|---------|
 | `metered-paywall-reset.user.js` | The userscript. Install and update URLs point here. |
-| `metered-paywall-reset-userscript.user.js` | Byte-identical copy of the script. |
+| `metered-paywall-reset-userscript.user.js` | Byte-identical legacy copy. v1.0.0 installs still update from this path; it goes away after the next version bump moves them. |
 | `AGENTS.md` | Agent rules for this repo. |
 | `okf/` | Knowledge bundle. |
 | `LICENSE` | MIT license. |
