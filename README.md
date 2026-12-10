@@ -26,7 +26,7 @@ A 🔓 chip appears bottom-right on every page (or press **Alt+P**). Open a news
 | Button | What it does |
 |--------|--------------|
 | **1 · Read articleBody** | Parses the page's `application/ld+json` and opens a clean reader with the full `articleBody` text. |
-| **2 · AMP** | Tries the same-origin AMP copies (`?amp=1` or `&amp=1`, `/amp`, `?outputType=amp`) and reads their body; falls back to opening the `amp.` host. |
+| **2 · AMP** | Tries the same-origin AMP copies (`?amp=1` or `&amp=1`, `/amp`, `?outputType=amp`, `<path>.amp`) and reads their body; falls back to opening the `amp.` host. |
 | **3 · Archive fallback** | Opens three tabs: `archive.ph/newest/…`, the Wayback Machine, and the archive.ph search URL `https://archive.ph/https://<host><path>`. |
 | **Reset meter** | Deletes paywall/meter cookies and storage keys for this site, then reloads. |
 | **Clear all site data** | Aggressive reset: every cookie and storage key for this origin. Use only if the targeted reset missed. |
@@ -38,7 +38,7 @@ The reader lets you **Copy**, **Download .txt**, or jump back to the **Original*
 | Source | How it is read |
 |--------|----------------|
 | JSON-LD | `script[type="application/ld+json"]` → any `Article` / `NewsArticle` / `BlogPosting` node with an `articleBody` > 200 chars |
-| AMP | `fetch()` of same-origin `?amp=1` (or `&amp=1`), `/amp`, `?outputType=amp`; body extracted from JSON-LD or common article selectors |
+| AMP | `fetch()` of same-origin `?amp=1` (or `&amp=1`), `/amp`, `?outputType=amp`, `<path>.amp`; body extracted from JSON-LD or common article selectors |
 | Archive | Opens `archive.ph/newest`, `web.archive.org` and `archive.ph/https://<host><path>` (public snapshots) in three new tabs |
 | Meter reset | Deletes cookies whose name matches `paywall|meter|regwall|piano|tinypass|poool|subscri|article.?count|article.?view|views?|visited|premium|gate|p13n|wall` (case-insensitive), plus matching `localStorage` / `sessionStorage` keys |
 
@@ -75,6 +75,14 @@ There are no settings. Behavior is fixed by constants at the top of the script: 
 | `AGENTS.md` | Agent rules for this repo. |
 | `okf/` | Knowledge bundle. |
 | `LICENSE` | MIT license. |
+
+## Merged: Paywall Bypass
+
+The former `chirag127/paywall-bypass-userscript` (Paywall Bypass v1.0.0) used the
+same JSON-LD, AMP and archive method. It is merged into this script and its
+repository is deleted. Its one extra AMP form (`<path>.amp`) is now tried here
+too. If you had Paywall Bypass installed, it no longer gets updates: remove it
+and install this script instead.
 
 ## License
 

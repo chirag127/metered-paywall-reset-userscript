@@ -20,5 +20,5 @@ generated: {by: claude-code, at: 2026-12-07}
   1. The next release bumps `@version` in both files (both already carry the new URLs).
   2. Installed copies then update from the old file and pick up the new `@updateURL`.
   3. Delete `metered-paywall-reset-userscript.user.js` in a later release.
-  Verified from Git history 2026-12-10.
-- This repo is the merge target for `paywall-bypass-userscript` (round 13 decision, 2026-12-10).
+  Verified from Git history 2026-12-10. Step 1 is done in v1.1.0 (2026-12-10).
+- 2026-12-10: `chirag127/paywall-bypass-userscript` was merged in (round 13 decision a1, round 19 r1) and its repo deleted. Only its `<path>.amp` AMP form was new. Its right-click DOM menu, page-rewriting render and localStorage settings were not taken: this script keeps the local overlay and never rewrites the page.

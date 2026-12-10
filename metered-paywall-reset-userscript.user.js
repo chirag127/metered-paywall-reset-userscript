@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Metered Paywall Reset
 // @namespace    https://github.com/chirag127
-// @version      1.0.0
+// @version      1.1.0
 // @description  Read the full text behind a metered paywall from the page's own JSON-LD articleBody, the AMP copy, or a public archive — and reset the meter cookie. No login, no server, no build.
 // @author       chirag127
 // @license      MIT
@@ -216,6 +216,8 @@
     list.push(u.origin + path + (u.search ? u.search + "&amp=1" : "?amp=1"));
     list.push(u.origin + path + "/amp" + u.search);
     list.push(u.origin + path + "?outputType=amp");
+    // "<path>.amp" form, folded in from paywall-bypass-userscript.
+    if (path) list.push(u.origin + path + ".amp" + u.search);
     // Cross-origin host variant (opened, not fetched).
     const host = u.host.replace(/^www\./, "");
     if (!u.host.startsWith("amp.")) list.push(u.protocol + "//amp." + host + u.pathname + u.search);

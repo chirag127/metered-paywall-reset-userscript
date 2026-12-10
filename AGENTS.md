@@ -8,7 +8,7 @@ product. No build, no deps, `@grant none`.
 | Step | Source |
 |------|--------|
 | Read | `script[type="application/ld+json"]` → first `Article`/`NewsArticle`/`BlogPosting` node with `articleBody` > 200 chars |
-| AMP | same-origin `fetch()` of `?amp`, `/amp`, `?outputType=amp`; extract JSON-LD or common article selectors |
+| AMP | same-origin `fetch()` of `?amp`, `/amp`, `?outputType=amp`, `<path>.amp`; extract JSON-LD or common article selectors |
 | Archive | open `https://archive.ph/newest/<url>` and `https://web.archive.org/web/2026/<url>` |
 | Reset | delete paywall-named cookies (JS-visible only) + matching localStorage/sessionStorage keys, then reload |
 
